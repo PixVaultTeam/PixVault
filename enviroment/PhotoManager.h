@@ -15,7 +15,7 @@ private:
     AlbumManager<int> albums;
     UndoRedoManager history;
     // ImportQueue in the uploaded project is a set of global functions/queues,
-    // not a class. Integration will be addressed in the next editing step.
+    // not a class. Integration will be addressed in the next editing step..
 public:
     PhotoManager();
     void addPhoto();
