@@ -57,4 +57,4 @@ void PhotoManager::displayStatistics() {
 }
 
 // The following methods were declared/called in the user's skeleton
-// but have no implementations yet. They are intentionally not defined.
+// but have no implementations yet. They are intentionally not defined..
