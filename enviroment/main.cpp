@@ -25,7 +25,7 @@ int main() {
         cout << "============================================\n";
         cout << "Enter your choice: ";
         cin >> choice;
-        cout << "\n--------------------------------------------\n";
+        cout << "\n---------------------------------------------\n";
         switch (choice) {
             case 1: manager.addPhoto(); break;
             case 2: manager.deletePhoto(); break;
