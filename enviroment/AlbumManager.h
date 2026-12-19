@@ -27,5 +27,12 @@ public:
     void displayAlbum();
     void removeAlbumPhoto(T nodeid);
     int getSize();
+    // Integration helpers: read album name and check membership without printing.
+    const string& getName() const { return name; }
+    bool containsPhoto(T photoID) const {
+        for (AlbumPhotoNode<T>* node = head; node != nullptr; node = node->next)
+            if (node->id == photoID) return true;
+        return false;
+    }
     ~AlbumManager();
 };

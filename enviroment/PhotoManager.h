@@ -6,16 +6,17 @@
 #include "ImportQueue.h"
 #include <iostream>
 #include <string>
+#include <vector>
+#include <memory>
 using namespace std;
 
 class PhotoManager {
 private:
     PhotoList photos;
     DateBST bst;
-    AlbumManager<int> albums;
+    // Each AlbumManager owns raw linked-list nodes; unique_ptr avoids unsafe copies.
+    vector<unique_ptr<AlbumManager<int>>> albums;
     UndoRedoManager history;
-    // ImportQueue in the uploaded project is a set of global functions/queues,
-    // not a class. Integration will be addressed in the next editing step..
 public:
     PhotoManager();
     void addPhoto();

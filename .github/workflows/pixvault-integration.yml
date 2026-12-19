@@ -1,0 +1,21 @@
+name: PixVault C++ build and smoke test
+on:
+  push:
+    branches: [integration-fixes]
+  workflow_dispatch:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile all C++ sources
+        run: g++ -std=c++17 -Wall -Wextra -pedantic enviroment/*.cpp -o /tmp/pixvault
+      - name: Smoke test CRUD, date search, undo/redo, stats, albums, queue
+        shell: bash
+        run: |
+          printf '1\n1\nTestPhoto\nphoto.jpg\n2025-01-01\n2.5\ntag\n4\n1\n1\n9\n10\n6\n7\n1\nHoliday\n2\n0\n8\n0\n0\n' | timeout 10 /tmp/pixvault > /tmp/output.txt
+          cat /tmp/output.txt
+          grep -q 'Photo added successfully' /tmp/output.txt
+          grep -q 'Undo completed' /tmp/output.txt
+          grep -q 'Redo completed' /tmp/output.txt
+          grep -q 'Total Photos  : 1' /tmp/output.txt

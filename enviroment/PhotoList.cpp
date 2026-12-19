@@ -9,12 +9,12 @@ PhotoList::PhotoList()
 bool PhotoList::addPhoto(int index, const Photo& p) {
         if (index < 0 || index > size) {
             cout << "Invalid Index!" << endl;
-            return;
+            return false;
         }
 
         if (searchByID(p.id) != nullptr) {
             cout << "Photo with this ID already exists!" << endl;
-            return;
+            return false;
         }
 
         PhotoNode* newNode = new PhotoNode(p);
@@ -46,6 +46,7 @@ bool PhotoList::addPhoto(int index, const Photo& p) {
         }
 
         size++;
+        return true;
     }
 
 PhotoNode* PhotoList::searchByID(int id) {
@@ -66,7 +67,7 @@ bool PhotoList::deletePhoto(int id) {
 
         if (target == nullptr) {
             cout << "Photo not found!" << endl;
-            return;
+            return false;
         }
 
         if (target == head && target == tail) {  // عنصر واحد
@@ -95,6 +96,7 @@ bool PhotoList::deletePhoto(int id) {
 
         delete target;
         size--;
+        return true;
     }
 
 bool PhotoList::updatePhoto(int id, const Photo& newData) {
@@ -102,7 +104,7 @@ bool PhotoList::updatePhoto(int id, const Photo& newData) {
 
         if (target == nullptr) {
             cout << "Photo not found!" << endl;
-            return;
+            return false;
         }
 
         target->data.name = newData.name;
@@ -110,6 +112,7 @@ bool PhotoList::updatePhoto(int id, const Photo& newData) {
         target->data.date = newData.date;
         target->data.size = newData.size;
         target->data.tags = newData.tags;
+        return true;
     }
 
 void PhotoList::printPhoto(const Photo& p) {
@@ -169,3 +172,33 @@ void PhotoList::previousPhoto() {
 
         printPhoto(current->data);
     }
+
+// Added by Integration: helper methods for PhotoManager.
+int PhotoList::getSize() const { return size; }
+
+int PhotoList::getPhotoIndex(int id) {
+    PhotoNode* node = head;
+    int index = 0;
+    while (node != nullptr) {
+        if (node->data.id == id) return index;
+        node = node->next;
+        ++index;
+    }
+    return -1;
+}
+
+double PhotoList::getTotalStorage() const {
+    double total = 0;
+    for (PhotoNode* node = head; node != nullptr; node = node->next)
+        total += node->data.size;
+    return total;
+}
+
+PhotoList::~PhotoList() {
+    PhotoNode* node = head;
+    while (node != nullptr) {
+        PhotoNode* next = node->next;
+        delete node;
+        node = next;
+    }
+}
