@@ -128,7 +128,7 @@ void PhotoList::printPhoto(const Photo& p) {
 void PhotoList::displayAllPhotos() {
         if (head == nullptr) {
             cout << "No photos to display." << endl;
-            return false;
+            return;
         }
 
         PhotoNode* temp = head;
@@ -142,7 +142,7 @@ void PhotoList::displayAllPhotos() {
 void PhotoList::nextPhoto() {
         if (head == nullptr) {
             cout << "No photos to display." << endl;
-            return false;
+            return;
         }
 
         if (current == nullptr)  // first use
@@ -159,7 +159,7 @@ void PhotoList::nextPhoto() {
 void PhotoList::previousPhoto() {
         if (head == nullptr) {
             cout << "No photos to display." << endl;
-            return false;
+            return;
         }
 
         if (current == nullptr)  // first use
