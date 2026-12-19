@@ -90,7 +90,8 @@ void PhotoManager::deletePhoto() {
         bst.insertIntoBST(&node->data);
         return;
     }
-    for (auto& album : albums) album->removeAlbumPhoto(id);
+    for (auto& album : albums)
+        if (album->containsPhoto(id)) album->removeAlbumPhoto(id);
     history.pushUndo(a);
     cout << "Photo deleted successfully!\n";
 }
@@ -178,7 +179,7 @@ void PhotoManager::manageAlbums() {
         }
         if (choice == 2) {
             for (size_t i = 0; i < albums.size(); ++i) {
-                cout << "Album " << i + 1 << ": ";
+                cout << "Album " << i + 1 << " (" << albums[i]->getName() << "): ";
                 albums[i]->displayAlbum();
                 cout << '\n';
             }
