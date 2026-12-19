@@ -23,10 +23,10 @@ void importMultiPhotos() {
     for (int i = 0; i < number; i++) {
 
         cout << "Enter photo name: ";
-        cin >> name;
+        getline(cin >> ws, name);
 
         cout << "Enter photo path " << i + 1 << ": ";
-        cin >> path;
+        getline(cin >> ws, path);
 
     ImportRequest p(name, path);
         importQueue.enqueue(p);
