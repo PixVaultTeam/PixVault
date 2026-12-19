@@ -10,6 +10,10 @@ private:
 
 public:
     PhotoList();
+    // Added by Integration: release owned nodes and prevent shallow copying.
+    ~PhotoList();
+    PhotoList(const PhotoList&) = delete;
+    PhotoList& operator=(const PhotoList&) = delete;
     PhotoNode* searchByID(int id);
     //Updated From Void -> Bool For Undo,Redo Funciton
     bool addPhoto(int index, const Photo& p);
